@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>法学院辩论队 - 辩以明理，论以求真</title>
+    <style>
+        /* 基础样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        section {
+            padding: 60px 0;
+        }
+        h1, h2, h3 {
+            margin-bottom: 20px;
+            color: #1a365d;
+        }
+        h1 {
+            font-size: 2.5rem;
+        }
+        h2 {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: #e53e3e;
+        }
+        p {
+            margin-bottom: 15px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: #e53e3e;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: #c53030;
+        }
+        /* 导航栏 */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        .logo h1 {
+            font-size: 1.5rem;
+            margin-bottom: 0;
+            color: #1a365d;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        .nav-links li {
+            margin-left: 20px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+        }
+        .nav-links a:hover {
+            color: #e53e3e;
+        }
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        /* 英雄区域 */
+        .hero {
+            background-color: #1a365d;
+            color: white;
+            text-align: center;
+            padding: 150px 0 80px;
+            margin-top: 60px;
+        }
+        .hero h1 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        /* 关于我们 */
+        .about {
+            background-color: white;
+        }
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            background-color: #e2e8f0;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 300px;
+            color: #718096;
+        }
+        /* 团队成员 */
+        .team {
+            background-color: #f8f9fa;
+        }
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        .team-member {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        .member-image {
+            height: 200px;
+            background-color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #718096;
+        }
+        .member-info {
+            padding: 20px;
+            text-align: center;
+        }
+        .member-info h3 {
+            margin-bottom: 5px;
+        }
+        .member-info p {
+            color: #718096;
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+        /* 成就部分 */
+        .achievements {
+            background-color: white;
+        }
+        .achievement-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        .achievement-card {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 25px;
+            text-align: center;
+        }
+        .achievement-card h3 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #e53e3e;
+        }
+        .achievement-card p {
+            color: #718096;
+        }
+        /* 联系我们 */
+        .contact {
+            background-color: #1a365d;
+            color: white;
+        }
+        .contact h2 {
+            color: white;
+        }
+        .contact h2:after {
+            background-color: white;
+        }
+        .contact-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+        }
+        .contact-form {
+            flex: 1;
+            min-width: 300px;
+        }
+        .contact-info p {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+        }
+        .contact-info span {
+            margin-right: 10px;
+            width: 20px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: white;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            background-color: rgba(255,255,255,0.1);
+            color: white;
+        }
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+        /* 页脚 */
+        footer {
+            background-color: #2d3748;
+            color: white;
+            padding: 40px 0 20px;
+            text-align: center;
+        }
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            gap: 20px;
+        }
+        .footer-logo,
+        .footer-links,
+        .footer-social {
+            flex: 1;
+            min-width: 200px;
+        }
+        .footer-links ul {
+            list-style: none;
+        }
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+        }
+        .footer-links a:hover {
+            color: #e53e3e;
+        }
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+        }
+        .copyright {
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.7);
+        }
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .nav-links li {
+                margin: 10px 0;
+            }
+            .mobile-menu {
+                display: block;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <h1>法学院辩论队</h1>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home">首页</a></li>
+                    <li><a href="#about">关于我们</a></li>
+                    <li><a href="#team">团队成员</a></li>
+                    <li><a href="#achievements">比赛成绩</a></li>
+                    <li><a href="#contact">联系我们</a></li>
+                </ul>
+                <div class="mobile-menu">☰</div>
+            </nav>
+        </div>
+    </header>
+    <!-- 英雄区域 -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>辩以明理，论以求真</h1>
+            <p>法学院辩论队是一支富有激情与智慧的团队，我们以法律人的严谨思维和辩论者的犀利言辞，在各大辩论赛场上展现法学生的专业素养与风采。</p>
+            <a href="#about" class="btn">了解更多</a>
+        </div>
+    </section>
+    <!-- 关于我们 -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2>关于我们</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>辩论队定期组织训练、模拟辩论和专题讲座，邀请校内外知名法学教授、律师和资深辩手进行指导。我们注重理论与实践相结合，通过参与各类辩论比赛，提升队员的综合素质。</p>
+                    <p>我们的宗旨是：以法律人的严谨思维剖析问题，以辩论者的犀利言辞表达观点，以团队精神凝聚力量，在思辨中成长，在辩论中前行。</p>
+                    <a href="#contact" class="btn">加入我们</a>
+                </div>
+                <div class="about-image">
+                    <span>辩论队活动照片</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- 团队成员 -->
+    <section class="team" id="team">
+        <div class="container">
+            <h2>团队成员</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-image">
+                        <span></span>
+                    </div>
+                    <div class="member-info">
+                        <h3>郭沁宇</h3>
+                        <p>领队 </p>
+                        <p>马原全佳辩战绩可查</p>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="member-image">
+                        <span></span>
+                    </div>
+                    <div class="member-info">
+                        <h3>郭昕雨</h3>
+                        <p>领队 </p>
+                        <p>法辩最锋利的三辩</p>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="member-image">
+                        <span></span>
+                    </div>
+                    <div class="member-info">
+                        <h3>陈亚楠</h3>
+                        <p>领队 </p>
+                        <p>最强领队，我指王者段位</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- 成就部分 -->
+    <section class="achievements" id="achievements">
+        <div class="container">
+            <h2>我们的成就</h2>
+            
+        </div>
+    </section>
+    <!-- 联系我们 -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2>联系我们</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <p><span>✉️</span> 邮箱：</p>
+                    <p><span></span> 电话：</p>
+                    <p>欢迎对辩论感兴趣的法学院同学加入我们！无论你是否有辩论经验，只要你有热情、爱思考、愿意学习，我们都欢迎你的加入！</p>
+                </div>
+                <div class="contact-form">
+                    <form>
+                        <div class="form-group">
+                            <label for="name">姓名</label>
+                            <input type="text" id="name" placeholder="请输入您的姓名">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">邮箱</label>
+                            <input type="email" id="email" placeholder="请输入您的邮箱">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">留言</label>
+                            <textarea id="message" rows="5" placeholder="请输入您的留言"></textarea>
+                        </div>
+                        <button type="submit" class="btn">发送消息</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h3>法学院辩论队</h3>
+                    <p>辩以明理，论以求真</p>
+                </div>
+                <div class="footer-links">
+                    <h4>快速链接</h4>
+                    <ul>
+                        <li><a href="#home">首页</a></li>
+                        <li><a href="#about">关于我们</a></li>
+                        <li><a href="#team">团队成员</a></li>
+                        <li><a href="#achievements">比赛成绩</a></li>
+                        <li><a href="#contact">联系我们</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h4>关注我们</h4>
+                    <div class="social-icons">
+                        <a href="#">微</a>
+                        <a href="#">博</a>
+                        <a href="#">Q</a>
+                        <a href="#">邮</a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 法学院辩论队 版权所有</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // 移动端菜单切换
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    // 移动端点击后关闭菜单
+                    document.querySelector('.nav-links').classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
